@@ -1,0 +1,187 @@
+<<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURA Studio | Essência Urbana</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primaria: #000000;
+            --secundaria: #ffffff;
+            --detalhe: #8e8e8e;
+            --suave: #f9f9f9;
+            --alerta: #c0392b;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: var(--secundaria); color: var(--primaria); overflow-x: hidden; }
+
+        /* HEADER MINIMALISTA */
+        header {
+            position: fixed; top: 0; width: 100%; padding: 25px 5%;
+            display: flex; justify-content: space-between; align-items: center;
+            z-index: 1000; transition: 0.4s; background: transparent;
+        }
+        header.scrolled { background: rgba(255,255,255,0.95); padding: 15px 5%; border-bottom: 1px solid #eee; }
+
+        .logo { font-family: 'Playfair Display', serif; font-size: 1.8rem; letter-spacing: -1px; }
+        
+        nav a { text-decoration: none; color: var(--primaria); margin-left: 30px; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; font-weight: 400; transition: 0.3s; }
+        nav a:hover { color: var(--detalhe); }
+
+        /* HERO SECTION - CINEMATOGRÁFICA */
+        .hero {
+            height: 100vh; width: 100%;
+            background: linear-gradient(to right, rgba(0,0,0,0.4), transparent), 
+                        url('https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=1920') center/cover;
+            display: flex; align-items: center; padding: 0 10%; color: white;
+        }
+
+        .hero-content { max-width: 600px; }
+        .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(3rem, 8vw, 5rem); line-height: 1; margin-bottom: 20px; }
+        .hero p { font-size: 1.1rem; margin-bottom: 30px; opacity: 0.9; font-weight: 300; }
+
+        .btn-aura {
+            padding: 15px 40px; background: white; color: black; text-decoration: none;
+            font-weight: bold; font-size: 0.8rem; letter-spacing: 2px; transition: 0.4s;
+            border: 1px solid white;
+        }
+        .btn-aura:hover { background: transparent; color: white; }
+
+        /* VITRINE DE PRODUTOS */
+        .shop-section { padding: 100px 5%; }
+        .grid-aura { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; }
+
+        .product-card { position: relative; overflow: hidden; cursor: pointer; }
+        .product-img { width: 100%; height: 450px; object-fit: cover; transition: 0.6s transform; }
+        .product-card:hover .product-img { transform: scale(1.05); }
+        
+        .product-info { margin-top: 15px; display: flex; justify-content: space-between; align-items: baseline; }
+        .product-name { font-weight: 600; font-size: 1rem; }
+        .product-price { color: var(--detalhe); font-size: 0.9rem; }
+
+        /* PROTEÇÃO DE DADOS (LGPD/GDPR) */
+        #lgpd-bar {
+            position: fixed; bottom: 20px; left: 20px; right: 20px;
+            background: #000; color: #fff; padding: 20px;
+            display: flex; justify-content: space-between; align-items: center;
+            border-radius: 4px; z-index: 9999; font-size: 0.8rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            visibility: hidden; opacity: 0; transition: 0.5s;
+        }
+        #lgpd-bar.active { visibility: visible; opacity: 1; }
+        .lgpd-btn { background: #fff; color: #000; border: none; padding: 8px 20px; cursor: pointer; font-weight: bold; margin-left: 20px; }
+
+        /* FOOTER */
+        footer { background: var(--suave); padding: 80px 5%; border-top: 1px solid #eee; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; }
+        .footer-col h4 { margin-bottom: 20px; font-size: 0.9rem; letter-spacing: 1px; }
+        .footer-col p, .footer-col li { font-size: 0.85rem; color: var(--detalhe); list-style: none; margin-bottom: 10px; }
+
+        @media (max-width: 768px) {
+            nav { display: none; } /* Simplicidade mobile */
+            .hero h1 { font-size: 3rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header id="main-header">
+        <div class="logo">AURA</div>
+        <nav>
+            <a href="#">Coleções</a>
+            <a href="#">Sobre</a>
+            <a href="#">Sustentabilidade</a>
+            <a href="#">Conta</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Vestindo sua<br><i>verdadeira</i> aura.</h1>
+            <p>Design consciente, cortes precisos e materiais nobres para o seu cotidiano urbano.</p>
+            <a href="#colecao" class="btn-aura">EXPLORAR DROP 01</a>
+        </div>
+    </section>
+
+    <main class="shop-section" id="colecao">
+        <div class="grid-aura">
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?q=80&w=600" alt="Casaco" class="product-img">
+                <div class="product-info">
+                    <span class="product-name">Sobretudo Lã Merino</span>
+                    <span class="product-price">R$ 1.249,00</span>
+                </div>
+            </div>
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?q=80&w=600" alt="Jaqueta" class="product-img">
+                <div class="product-info">
+                    <span class="product-name">Jaqueta Raw Denim</span>
+                    <span class="product-price">R$ 680,00</span>
+                </div>
+            </div>
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1554568218-0f1715e72254?q=80&w=600" alt="Camiseta" class="product-img">
+                <div class="product-info">
+                    <span class="product-name">Camiseta Algodão Egípcio</span>
+                    <span class="product-price">R$ 189,00</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <div class="logo">AURA</div>
+                <p>Criando o futuro da moda com responsabilidade ambiental e transparência radical.</p>
+            </div>
+            <div class="footer-col">
+                <h4>AJUDA</h4>
+                <li>Rastrear Pedido</li>
+                <li>Trocas e Devoluções</li>
+                <li>Guia de Tamanhos</li>
+            </div>
+            <div class="footer-col">
+                <h4>LEGAL</h4>
+                <li>Termos de Uso</li>
+                <li>Política de Privacidade</li>
+                <li>Compliance LGPD</li>
+            </div>
+        </div>
+    </footer>
+
+    <div id="lgpd-bar">
+        <span>Nós respeitamos sua privacidade. Usamos cookies para personalizar sua experiência e garantir a segurança dos seus dados conforme a LGPD.</span>
+        <button class="lgpd-btn" onclick="consentir()">ACEITAR</button>
+    </div>
+
+    <script>
+        // Efeito do Header no Scroll
+        window.onscroll = function() {
+            var header = document.getElementById("main-header");
+            if (window.pageYOffset > 50) {
+                header.classList.add("scrolled");
+            } else {
+                header.classList.remove("scrolled");
+            }
+        };
+
+        // Lógica de Consentimento de Dados
+        window.onload = function() {
+            if (!localStorage.getItem('aura_privacy_accepted')) {
+                setTimeout(() => {
+                    document.getElementById('lgpd-bar').classList.add('active');
+                }, 1500);
+            }
+        }
+
+        function consentir() {
+            localStorage.setItem('aura_privacy_accepted', 'true');
+            document.getElementById('lgpd-bar').classList.remove('active');
+        }
+    </script>
+</body>
+</html>

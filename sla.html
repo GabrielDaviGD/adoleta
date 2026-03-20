@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURA Studio | E-commerce Real</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital@0;1&display=swap" rel="stylesheet">
+    <style>
+        :root { --black: #111; --white: #fff; --gray: #f4f4f4; --accent: #8e8e8e; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        body { background: var(--white); color: var(--black); }
+
+        /* Header com Contador */
+        header { position: fixed; top: 0; width: 100%; padding: 20px 5%; display: flex; justify-content: space-between; z-index: 1000; transition: 0.3s; }
+        header.scrolled { background: white; border-bottom: 1px solid #eee; padding: 10px 5%; }
+        .logo { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: bold; }
+        
+        .cart-icon { cursor: pointer; position: relative; font-weight: 600; }
+        #cart-count { background: var(--black); color: white; font-size: 10px; padding: 2px 6px; border-radius: 50%; position: absolute; top: -10px; right: -15px; }
+
+        /* Vitrine */
+        .hero { height: 60vh; background: var(--gray); display: flex; align-items: center; justify-content: center; text-align: center; }
+        .shop-container { padding: 80px 5%; max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 40px; }
+
+        .product-card { border-radius: 8px; overflow: hidden; transition: 0.3s; }
+        .product-img { width: 100%; height: 350px; object-fit: cover; background: #eee; }
+        .product-info { padding: 15px 0; }
+        .btn-add { width: 100%; padding: 12px; background: var(--black); color: white; border: none; cursor: pointer; font-weight: bold; margin-top: 10px; transition: 0.3s; }
+        .btn-add:hover { opacity: 0.8; }
+
+        /* Carrinho Lateral (Drawer) */
+        #cart-drawer { position: fixed; right: -400px; top: 0; width: 350px; height: 100%; background: white; box-shadow: -5px 0 15px rgba(0,0,0,0.1); z-index: 2000; transition: 0.4s; padding: 30px; display: flex; flex-direction: column; }
+        #cart-drawer.open { right: 0; }
+        .cart-items { flex-grow: 1; overflow-y: auto; margin-top: 20px; }
+        .cart-item { display: flex; justify-content: space-between; margin-bottom: 15px; border-bottom: 1px solid #eee; padding-bottom: 10px; }
+        .total-section { border-top: 2px solid var(--black); padding-top: 20px; font-weight: bold; font-size: 1.2rem; }
+        .close-cart { cursor: pointer; float: right; font-size: 1.5rem; }
+    </style>
+</head>
+<body>
+
+    <header id="header">
+        <div class="logo">AURA</div>
+        <div class="cart-icon" onclick="toggleCart()">
+            CARRINHO <span id="cart-count">0</span>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div>
+            <h1 style="font-family: 'Playfair Display'; font-size: 3rem;">DROP 01</h1>
+            <p>Essencialismo Urbano</p>
+        </div>
+    </section>
+
+    <div class="shop-container">
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1552346154-21d32810aba3?w=500" class="product-img">
+            <div class="product-info">
+                <h3>Sneaker Aura v1</h3>
+                <p>R$ 499.00</p>
+                <button class="btn-add" onclick="addToCart('Sneaker Aura v1', 499)">ADICIONAR</button>
+            </div>
+        </div>
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=500" class="product-img">
+            <div class="product-info">
+                <h3>Jaqueta Denim</h3>
+                <p>R$ 350.00</p>
+                <button class="btn-add" onclick="addToCart('Jaqueta Denim', 350)">ADICIONAR</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="cart-drawer">
+        <span class="close-cart" onclick="toggleCart()">&times;</span>
+        <h2>Seu Carrinho</h2>
+        <div class="cart-items" id="cart-content">
+            </div>
+        <div class="total-section">
+            Total: R$ <span id="cart-total">0.00</span>
+            <button class="btn-add" style="margin-top: 20px;" onclick="checkout()">FINALIZAR COMPRA</button>
+        </div>
+    </div>
+
+    <script>
+        let cart = [];
+        let total = 0;
+
+        function toggleCart() {
+            document.getElementById('cart-drawer').classList.toggle('open');
+        }
+
+        function addToCart(name, price) {
+            cart.push({name, price});
+            updateCart();
+            // Feedback visual simples
+            const btn = event.target;
+            btn.innerText = "ADICIONADO!";
+            setTimeout(() => btn.innerText = "ADICIONAR", 1000);
+        }
+
+        function updateCart() {
+            const content = document.getElementById('cart-content');
+            const count = document.getElementById('cart-count');
+            const totalDisplay = document.getElementById('cart-total');
+            
+            content.innerHTML = '';
+            total = 0;
+
+            cart.forEach((item, index) => {
+                total += item.price;
+                content.innerHTML += `
+                    <div class="cart-item">
+                        <span>${item.name}</span>
+                        <span>R$ ${item.price}</span>
+                    </div>
+                `;
+            });
+
+            count.innerText = cart.length;
+            totalDisplay.innerText = total.toFixed(2);
+        }
+
+        function checkout() {
+            if(cart.length === 0) return alert("Carrinho vazio!");
+            alert("Enviando pedido para o servidor seguro da AURA...");
+            cart = [];
+            updateCart();
+            toggleCart();
+        }
+
+        window.onscroll = () => {
+            if(window.scrollY > 50) document.getElementById('header').classList.add('scrolled');
+            else document.getElementById('header').classList.remove('scrolled');
+        };
+    </script>
+</body>
+</html>
